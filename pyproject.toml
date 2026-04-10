@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cortex"
+version = "0.2.0"
+description = "Cortex Agent Framework — AI-powered workflow automation with self-healing, batch processing, skill modes, and browser automation"
+requires-python = ">=3.9"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "anthropic>=0.40.0",
+    "httpx>=0.27.0",
+    "beautifulsoup4>=4.12.0",
+    "gspread>=6.0.0",
+    "google-auth>=2.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0.0",
+    "websockets>=12.0",
+    "openpyxl>=3.1.0",
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.40.0"]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+all = ["playwright>=1.40.0"]
+
+[tool.setuptools.packages.find]
+include = ["cortex*", "tools*", "server*"]

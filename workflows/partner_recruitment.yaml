@@ -1,0 +1,96 @@
+name: partner_recruitment
+description: Find potential Cashfree affiliate partners, research and score them, generate outreach, and track in a pipeline sheet.
+version: "1.0"
+
+input_schema:
+  icp_type:
+    type: string
+    description: "Partner ICP type"
+    enum:
+      - shopify_developer
+      - marketing_agency
+      - ca_incubator
+      - freelancer
+    required: true
+  location:
+    type: string
+    description: "Geographic focus"
+    default: "India"
+  max_prospects:
+    type: integer
+    description: "Maximum number of prospects to find"
+    default: 20
+  outreach_type:
+    type: string
+    description: "Outreach channel"
+    enum:
+      - whatsapp
+      - email
+      - both
+    default: both
+  sender_name:
+    type: string
+    description: "Sender name for outreach"
+    default: "Cashfree Partner Team"
+
+output_schema:
+  prospects_found:
+    type: integer
+  prospects_scored:
+    type: integer
+  pipeline_url:
+    type: string
+
+steps:
+  - id: find
+    name: Find Partner Prospects
+    tool: partner_finder
+    inputs:
+      icp_type: "{{inputs.icp_type}}"
+      location: "{{inputs.location}}"
+      max_results: "{{inputs.max_prospects}}"
+    retry_count: 2
+    timeout_seconds: 120
+    on_error: abort
+
+  - id: research
+    name: Research and Score Prospects
+    tool: partner_researcher
+    inputs:
+      prospect: "{{steps.find.data}}"
+    depends_on:
+      - find
+    retry_count: 1
+    timeout_seconds: 600
+    on_error: skip
+
+  - id: outreach
+    name: Generate Partner Outreach
+    tool: partner_outreach
+    inputs:
+      prospect: "{{steps.research.data}}"
+      outreach_type: "{{inputs.outreach_type}}"
+      sender_name: "{{inputs.sender_name}}"
+    depends_on:
+      - research
+    retry_count: 1
+    timeout_seconds: 300
+    on_error: skip
+
+  - id: track
+    name: Create Pipeline in Sheets
+    tool: partner_tracker
+    inputs:
+      action: create_pipeline
+      data: "{{steps.research.data}}"
+      spreadsheet_name: "Cashfree Partner Pipeline — {{inputs.icp_type}}"
+    depends_on:
+      - research
+    retry_count: 3
+    timeout_seconds: 60
+    on_error: retry
+
+error_handling:
+  find_failure: "If partner search fails, check WAT_GOOGLE_CSE_KEY and WAT_GOOGLE_CSE_CX."
+  research_failure: "Research may fail for some prospects. Workflow continues with available data."
+  track_failure: "If pipeline creation fails, check WAT_GOOGLE_SHEETS_CREDENTIALS_PATH."

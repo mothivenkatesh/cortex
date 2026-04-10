@@ -1,0 +1,105 @@
+{
+  "personas": [
+    {
+      "id": "ecommerce-enabler",
+      "name": "Ecommerce Enabler (Agency)",
+      "archetype": "Jithin TR, 32 — Ovok.in, Calicut",
+      "priority": "P0",
+      "gmv_contribution_pct": 44,
+      "company_size": "11-50",
+      "company_scale": ">50L",
+      "location_pattern": "Tier 2 cities",
+      "monthly_clients": "10-15",
+      "clients_needing_pg": "<4",
+      "client_revenue_bracket": "5-20L annually",
+      "client_types": ["fashion ecommerce", "jewellery", "service businesses"],
+      "decision_factors": {
+        "first_time": ["brand trust & awareness", "competitive merchant pricing", "ease of integration", "transparent commissions"],
+        "retention": ["human support with fast go-live", "quick troubleshooting", "clarity on rejection reasons"]
+      },
+      "triggers_for_choosing_cf": [
+        "bad experience with Razorpay (failures, delays)",
+        "need for reliable backup PG",
+        "pre-existing relationship with CF AM"
+      ],
+      "pain_points": [
+        "no communication on merchant KYC rejections",
+        "partner AM unresponsiveness and poor TAT",
+        "difficulty tracking merchant onboarding status",
+        "no human support for quick solutions"
+      ],
+      "discovery_channels": ["YouTube", "LinkedIn agency networks", "paid WhatsApp groups", "Google search"]
+    },
+    {
+      "id": "freelancer",
+      "name": "Freelancer Developer",
+      "archetype": "Anand, 25 — Creators Growth Hub, Ghaziabad UP",
+      "priority": "P0",
+      "company_size": "0-2",
+      "company_scale": "<50L",
+      "location_pattern": "Tier 2/3 cities",
+      "monthly_clients": "5-20",
+      "clients_needing_pg": "<5",
+      "client_revenue_bracket": "0-5L (LMS), 5-20L (ecommerce)",
+      "client_types": ["ecommerce", "LMS", "dropshipping"],
+      "decision_factors": {
+        "first_time": ["brand trust", "ease of merchant onboarding", "human support", "product integration + success rates"],
+        "retention": ["human support with fast go-live", "quick troubleshooting"]
+      },
+      "triggers_for_choosing_cf": [
+        "bad experience with Razorpay",
+        "simple product integration",
+        "success rates"
+      ],
+      "pain_points": [
+        "no communication on KYC rejections",
+        "partner AM unresponsiveness",
+        "no support in building personal brand",
+        "struggling to optimize ads/sales funnel",
+        "onboarding rejections without clarity"
+      ],
+      "discovery_channels": ["YouTube", "ChatGPT/DeepSeek", "Facebook groups", "WhatsApp groups", "peer recommendations"]
+    },
+    {
+      "id": "shopify-developer",
+      "name": "Shopify Developer/Expert",
+      "archetype": "Verified Shopify Partner",
+      "priority": "P0 (Tier 1)",
+      "conversion_rate": 0.17,
+      "mtu_target_share": 0.50,
+      "total_verified_in_directory": 394,
+      "why_best_fit": "Clearest PMF — OCC + PG + CODFIRM = natural Shopify bundle",
+      "pain_points": [
+        "need partner directory listing for credibility",
+        "want badge to display on own site",
+        "need inbound lead flow from CF website"
+      ]
+    },
+    {
+      "id": "marketing-agency",
+      "name": "Marketing Agency",
+      "archetype": "Vijay Krishna — Common Pattern",
+      "priority": "P0 (Tier 2)",
+      "conversion_rate": 0.04,
+      "mtu_target_share": 0.375,
+      "merchants_per_agency": 50,
+      "why_important": "1 agency = 50 merchants. OCC improves client ROAS. Higher GMV per merchant.",
+      "pain_points": [
+        "no confirmation email received",
+        "complex signup process",
+        "zero support response",
+        "commission perceived as low",
+        "no partner directory"
+      ],
+      "notable_loss": "Vijay Krishna recommended 15 merchants to Razorpay, 0 to Cashfree"
+    },
+    {
+      "id": "ca-incubator",
+      "name": "CA / Incubator",
+      "priority": "P1 (Tier 3)",
+      "conversion_rate": 0.10,
+      "mtu_target_share": 0.125,
+      "status": "unproven — needs validation"
+    }
+  ]
+}

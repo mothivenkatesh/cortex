@@ -1,0 +1,78 @@
+{
+  "north_star": {
+    "target_channel_contribution_pct": 30,
+    "current_channel_contribution_pct": 0,
+    "target_active_partners": 1000,
+    "current_active_partners": 200,
+    "target_avg_merchants_per_partner": 2.5,
+    "current_avg_merchants_per_partner": 1.8,
+    "target_monthly_mtus": 800,
+    "timeline": "FY27 (Q1-Q3)"
+  },
+  "funnel_benchmarks": {
+    "partner_signups_per_month": 50,
+    "kyc_completion_rate": 0.70,
+    "partner_activation_rate": 0.60,
+    "merchants_per_active_partner": 3,
+    "merchant_activation_rate": 0.65,
+    "avg_monthly_mtu_per_merchant": 80,
+    "avg_transaction_value_inr": 1500,
+    "mom_growth_rate": 0.10
+  },
+  "economics": {
+    "cashfree_take_rate": 0.018,
+    "partner_commission_rate": 0.003,
+    "tiered_bonus_rate": 0.001,
+    "partner_kyc_cost_inr": 500,
+    "monthly_partner_support_cost_inr": 200,
+    "infra_cost_per_mtu_inr": 4,
+    "partner_cac_blended_inr": 2000
+  },
+  "commission_comparison": {
+    "cashfree": { "upi": 0.25, "debit_card": 0.25, "credit_card": 0, "net_banking": 0.15 },
+    "razorpay": { "upi": 0.20, "debit_card": 0.20, "credit_card": 0.20, "net_banking": 0.20 },
+    "phonepe": { "upi": 0.20, "debit_card": 0.20, "credit_card": 0.20, "net_banking": 0.20 }
+  },
+  "competitor_benchmarks": {
+    "phonepe": {
+      "monthly_merchant_activations_via_partners": "150-200",
+      "monthly_new_mtus": "300-350",
+      "partner_to_merchant_ratio": "1:3",
+      "strategy": "feet-on-street"
+    },
+    "razorpay": {
+      "partner_channel_contribution_pct": 30,
+      "support_quality": "high (7-year retention noted)",
+      "activation": "near-instant",
+      "commission_model": "flat across all modes"
+    },
+    "easebuzz": {
+      "activation": "self-serve, same day",
+      "kyc_strictness": "less strict"
+    }
+  },
+  "icp_conversion_rates": {
+    "shopify_developers": { "conversion": 0.17, "mtu_share": 0.50, "priority": "P0", "verified_partners_in_directory": 394 },
+    "marketing_agencies": { "conversion": 0.04, "mtu_share": 0.375, "priority": "P0", "merchants_per_agency": 50 },
+    "cas_and_incubators": { "conversion": 0.10, "mtu_share": 0.125, "priority": "P1" }
+  },
+  "current_funnel_reality": {
+    "landing_page_visitors_5mo": 5750,
+    "signups": 126,
+    "lp_conversion_rate": 0.022,
+    "activated": 50,
+    "with_1_plus_referral": 25,
+    "median_activation_tat_days": 15,
+    "worst_case_activation_days": 100,
+    "inbound_leads_per_day_unanswered": "15-20",
+    "lifetime_signups": 14000,
+    "lifetime_partners_with_live_merchant": "250-300"
+  },
+  "smb_channel_totals": {
+    "total_smb_mtus_per_month": 500000,
+    "total_smb_gmv_per_month_inr": 750000000,
+    "total_smb_revenue_per_month_inr": 13500000,
+    "total_smb_cogs_per_month_inr": 8000000,
+    "total_smb_gross_profit_per_month_inr": 5500000
+  }
+}

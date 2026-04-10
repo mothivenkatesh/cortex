@@ -1,0 +1,93 @@
+name: lead_generation
+description: Scrape business leads, enrich with contact info, generate personalized outreach, and export to Google Sheets.
+version: "1.0"
+
+input_schema:
+  query:
+    type: string
+    description: "Business type to search for (e.g., 'dentists', 'restaurants')"
+    required: true
+  location:
+    type: string
+    description: "City/area to search in (e.g., 'Chicago, IL')"
+    required: true
+  max_leads:
+    type: integer
+    description: "Maximum number of leads to scrape"
+    default: 20
+  offer_description:
+    type: string
+    description: "Your service offering for outreach emails"
+    default: "AI automation consulting and implementation services"
+  sender_name:
+    type: string
+    description: "Your name for outreach emails"
+    default: "Team"
+  spreadsheet_name:
+    type: string
+    description: "Name for the output Google Sheet"
+    default: "Lead Generation Results"
+
+output_schema:
+  leads_count:
+    type: integer
+  enriched_count:
+    type: integer
+  spreadsheet_url:
+    type: string
+
+steps:
+  - id: scrape
+    name: Scrape Business Leads
+    tool: web_scraper
+    inputs:
+      query: "{{inputs.query}}"
+      location: "{{inputs.location}}"
+      max_results: "{{inputs.max_leads}}"
+    retry_count: 2
+    timeout_seconds: 120
+    on_error: abort
+
+  - id: enrich
+    name: Enrich Leads with Contact Info
+    tool: lead_enricher
+    inputs:
+      leads: "{{steps.scrape.data}}"
+    depends_on:
+      - scrape
+    retry_count: 1
+    timeout_seconds: 300
+    on_error: skip
+
+  - id: outreach
+    name: Generate Personalized Outreach
+    tool: outreach_generator
+    inputs:
+      leads: "{{steps.enrich.data}}"
+      offer_description: "{{inputs.offer_description}}"
+      sender_name: "{{inputs.sender_name}}"
+      tone: friendly
+    depends_on:
+      - enrich
+    retry_count: 1
+    timeout_seconds: 300
+    on_error: skip
+
+  - id: export
+    name: Export to Google Sheets
+    tool: sheets_exporter
+    inputs:
+      data: "{{steps.outreach.data}}"
+      spreadsheet_name: "{{inputs.spreadsheet_name}}"
+      worksheet_name: Leads
+      mode: create
+    depends_on:
+      - outreach
+    retry_count: 3
+    timeout_seconds: 60
+    on_error: retry
+
+error_handling:
+  scrape_failure: "If scraping fails, check that WAT_GOOGLE_PLACES_KEY is set and the location is valid."
+  enrich_failure: "Enrichment may fail for some leads. The workflow continues with available data."
+  export_failure: "If Sheets export fails, check WAT_GOOGLE_SHEETS_CREDENTIALS_PATH."
