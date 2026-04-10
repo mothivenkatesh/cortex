@@ -4,6 +4,8 @@
 
 Built with Python, Claude API (Anthropic), and FastAPI. Inspired by the WAT pattern (Workflows, Agent, Tools) with production features for batch processing, skill modes, browser automation, and self-modifying configurations.
 
+> 📖 **New to agentic systems?** Read the [**Beginner's Guide to Build Agentic Workflow Systems**](./GETTING_STARTED.md) — covers concepts, architecture, and step-by-step instructions for building your own from scratch.
+
 ## Features
 
 - **14 production-ready tools** — lead gen, partner recruitment, browser scraping, batch execution, self-modifying config
